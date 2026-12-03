@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monitor Películas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <header class="encabezado">
+        <div>
+            <h1>🎬 API de Películas · Monitor en vivo</h1>
+            <p class="subtitulo">Haz las peticiones desde <strong>Postman</strong> y mira aquí cómo se reflejan al
+                instante</p>
+        </div>
+        <div class="estado-servidor" id="estadoServidor">
+            <span class="punto"></span><span id="textoServidor">Conectando…</span>
+        </div>
+    </header>
+
+    <main class="contenedor">
+        <section class="columna-principal">
+
+            <!-- Guía rápida para Postman -->
+            <details class="panel guia">
+                <summary>
+                    <h2>Guía para Postman</h2>
+                </summary>
+                <table class="tabla-rutas">
+                    <tbody>
+                        <tr>
+                            <td><span class="metodo metodo-get">GET</span></td>
+                            <td><code>http://localhost:3000/peliculas</code></td>
+                            <td>Leer todas</td>
+                        </tr>
+                        <tr>
+                            <td><span class="metodo metodo-get">GET</span></td>
+                            <td><code>http://localhost:3000/peliculas/1</code></td>
+                            <td>Leer una por ID</td>
+                        </tr>
+                        <tr>
+                            <td><span class="metodo metodo-post">POST</span></td>
+                            <td><code>http://localhost:3000/peliculas</code></td>
+                            <td>Agregar (con body)</td>
+                        </tr>
+                        <tr>
+                            <td><span class="metodo metodo-put">PUT</span></td>
+                            <td><code>http://localhost:3000/peliculas/1</code></td>
+                            <td>Actualizar (con body)</td>
+                        </tr>
+                        <tr>
+                            <td><span class="metodo metodo-delete">DELETE</span></td>
+                            <td><code>http://localhost:3000/peliculas/1</code></td>
+                            <td>Eliminar</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p class="ayuda">Para POST y PUT: pestaña <strong>Body → raw → JSON</strong>. En PUT manda
+                    <em>todos</em> los campos; los que omitas quedan vacíos.</p>
+                <pre class="json-ejemplo">{
+  "nombre": "Oppenheimer",
+  "director": "Christopher Nolan",
+  "duracion": 180,
+  "imagen": "https://…/poster.jpg",
+  "año": 2023,
+  "calificacion": 8.3
+}</pre>
+            </details>
+
+            <!-- Catálogo -->
+            <article class="panel">
+                <div class="panel-titulo">
+                    <h2>Catálogo <span class="contador" id="contador">0</span></h2>
+                    <div class="leyenda">
+                        <span><i class="color-get"></i>Leída</span>
+                        <span><i class="color-post"></i>Agregada</span>
+                        <span><i class="color-put"></i>Actualizada</span>
+                        <span><i class="color-delete"></i>Eliminada</span>
+                    </div>
+                </div>
+                <div class="catalogo" id="catalogo"></div>
+                <p class="vacio" id="vacio" hidden>No hay películas. Agrega una con un <strong>POST</strong> desde
+                    Postman.</p>
+            </article>
+        </section>
+
+        <!-- Actividad -->
+        <aside class="panel consola">
+            <div class="panel-titulo">
+                <h2>Peticiones recibidas</h2>
+                <button type="button" class="boton-chico" id="botonLimpiar">Limpiar</button>
+            </div>
+            <ol class="registro" id="registro"></ol>
+        </aside>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
