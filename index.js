@@ -17,7 +17,8 @@ app.use((req, res, next) => {
 //Middleware para recibir JSON
 app.use(express.json());
 
-//Interfaz gráfica del CRUD (carpeta public) -> /app
+//Interfaz gráfica del CRUD (carpeta public) -> / (también en /app)
+app.use(express.static(path.join(__dirname, 'public')));
 app.use('/app', express.static(path.join(__dirname, 'public')));
 
 //ID
@@ -45,8 +46,8 @@ let peliculas = [
     }
 ];
 
-//READ - Ruta base
-app.get('/', (req, res) => {
+//READ - Mensaje de bienvenida (la raíz "/" muestra la interfaz)
+app.get('/api', (req, res) => {
     res.status(200).json({
         mensaje: 'Bienvenido API de Peliculas'
     });
