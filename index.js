@@ -2,10 +2,22 @@ const express = require('express');
 const path = require('path');
 const app = express();
 
+//CORS: permite usar la API desde otros sitios (por ejemplo, Live Server)
+app.use((req, res, next) => {
+    res.set({
+        'Access-Control-Allow-Origin': '*',
+        'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE',
+        'Access-Control-Allow-Headers': 'Content-Type'
+    });
+    //Antes de un POST, PUT o DELETE el navegador pregunta con OPTIONS
+    if (req.method === 'OPTIONS') return res.sendStatus(204);
+    next();
+});
+
 //Middleware para recibir JSON
 app.use(express.json());
 
-//Interfaz gráfica del CRUD (carpeta public) -> http://localhost:3000/app
+//Interfaz gráfica del CRUD (carpeta public) -> /app
 app.use('/app', express.static(path.join(__dirname, 'public')));
 
 //ID
@@ -32,56 +44,6 @@ let peliculas = [
         calificacion: '8.8',
     }
 ];
-
-//MONITOR EN VIVO - La interfaz (/app) se conecta aquí para enterarse
-//de cada petición que se hace a /peliculas (por ejemplo, desde Postman)
-const monitores = new Set();
-
-app.get('/eventos', (req, res) => {
-    //CORS: permite conectarse desde otro puerto de esta computadora (Live Server)
-    const origen = req.get('origin') || '';
-    if (/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origen)) {
-        res.set('Access-Control-Allow-Origin', origen);
-    }
-
-    res.set({
-        'Content-Type': 'text/event-stream',
-        'Cache-Control': 'no-cache',
-        'Connection': 'keep-alive'
-    });
-    res.flushHeaders();
-
-    //Al conectarse, se le envía la lista actual de películas
-    //(retry: si el servidor se reinicia, la página se reconecta en 1 segundo)
-    res.write(`retry: 1000\ndata: ${JSON.stringify({ tipo: 'inicial', peliculas })}\n\n`);
-
-    monitores.add(res);
-    req.on('close', () => monitores.delete(res));
-});
-
-//Cada vez que una ruta de /peliculas responde, se avisa a la interfaz
-app.use('/peliculas', (req, res, next) => {
-    const jsonOriginal = res.json.bind(res);
-
-    res.json = (respuesta) => {
-        const evento = {
-            tipo: 'peticion',
-            metodo: req.method,
-            url: req.originalUrl,
-            status: res.statusCode,
-            body: req.body,
-            respuesta,
-            peliculas,
-            cliente: req.get('user-agent') || ''
-        };
-        for (const monitor of monitores) {
-            monitor.write(`data: ${JSON.stringify(evento)}\n\n`);
-        }
-        return jsonOriginal(respuesta);
-    };
-
-    next();
-});
 
 //READ - Ruta base
 app.get('/', (req, res) => {

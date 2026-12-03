@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Monitor Películas</title>
+    <title>CRUD Películas</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -16,9 +16,8 @@
 <body>
     <header class="encabezado">
         <div>
-            <h1>🎬 API de Películas · Monitor en vivo</h1>
-            <p class="subtitulo">Haz las peticiones desde <strong>Postman</strong> y mira aquí cómo se reflejan al
-                instante</p>
+            <h1>🎬 CRUD de Películas</h1>
+            <p class="subtitulo">Agrega, consulta, actualiza y elimina películas desde aquí o desde <strong>Postman</strong></p>
         </div>
         <div class="estado-servidor" id="estadoServidor">
             <span class="punto"></span><span id="textoServidor">Conectando…</span>
@@ -27,6 +26,38 @@
 
     <main class="contenedor">
         <section class="columna-principal">
+
+            <!-- Formulario: crear (POST) y actualizar (PUT) -->
+            <article class="panel">
+                <div class="panel-titulo">
+                    <h2 id="tituloFormulario">Agregar película</h2>
+                </div>
+                <form id="formulario" class="formulario" autocomplete="off">
+                    <input type="hidden" id="peliculaId">
+                    <label class="campo campo-ancho">Nombre
+                        <input type="text" id="nombre" placeholder="Ej. Oppenheimer" required>
+                    </label>
+                    <label class="campo campo-ancho">Director
+                        <input type="text" id="director" placeholder="Ej. Christopher Nolan" required>
+                    </label>
+                    <label class="campo">Duración (min)
+                        <input type="number" id="duracion" min="1" placeholder="180" required>
+                    </label>
+                    <label class="campo">Año
+                        <input type="number" id="año" min="1888" max="2100" placeholder="2023" required>
+                    </label>
+                    <label class="campo">Calificación
+                        <input type="number" id="calificacion" min="0" max="10" step="0.1" placeholder="8.3" required>
+                    </label>
+                    <label class="campo campo-ancho">URL de la imagen
+                        <input type="url" id="imagen" placeholder="https://…" required>
+                    </label>
+                    <div class="acciones campo-ancho">
+                        <button type="submit" class="boton boton-principal" id="btnGuardar">Crear Película</button>
+                        <button type="button" class="boton" id="btnCancelar" style="display: none">Cancelar</button>
+                    </div>
+                </form>
+            </article>
 
             <!-- Guía rápida para Postman -->
             <details class="panel guia">
@@ -37,27 +68,27 @@
                     <tbody>
                         <tr>
                             <td><span class="metodo metodo-get">GET</span></td>
-                            <td><code>http://localhost:3000/peliculas</code></td>
+                            <td><code>https://crud-peliculas-liard.vercel.app/peliculas</code></td>
                             <td>Leer todas</td>
                         </tr>
                         <tr>
                             <td><span class="metodo metodo-get">GET</span></td>
-                            <td><code>http://localhost:3000/peliculas/1</code></td>
+                            <td><code>https://crud-peliculas-liard.vercel.app/peliculas/1</code></td>
                             <td>Leer una por ID</td>
                         </tr>
                         <tr>
                             <td><span class="metodo metodo-post">POST</span></td>
-                            <td><code>http://localhost:3000/peliculas</code></td>
+                            <td><code>https://crud-peliculas-liard.vercel.app/peliculas</code></td>
                             <td>Agregar (con body)</td>
                         </tr>
                         <tr>
                             <td><span class="metodo metodo-put">PUT</span></td>
-                            <td><code>http://localhost:3000/peliculas/1</code></td>
+                            <td><code>https://crud-peliculas-liard.vercel.app/peliculas/1</code></td>
                             <td>Actualizar (con body)</td>
                         </tr>
                         <tr>
                             <td><span class="metodo metodo-delete">DELETE</span></td>
-                            <td><code>http://localhost:3000/peliculas/1</code></td>
+                            <td><code>https://crud-peliculas-liard.vercel.app/peliculas/1</code></td>
                             <td>Eliminar</td>
                         </tr>
                     </tbody>
@@ -82,19 +113,17 @@
                         <span><i class="color-get"></i>Leída</span>
                         <span><i class="color-post"></i>Agregada</span>
                         <span><i class="color-put"></i>Actualizada</span>
-                        <span><i class="color-delete"></i>Eliminada</span>
                     </div>
                 </div>
-                <div class="catalogo" id="catalogo"></div>
-                <p class="vacio" id="vacio" hidden>No hay películas. Agrega una con un <strong>POST</strong> desde
-                    Postman.</p>
+                <div class="catalogo" id="peliculas"></div>
+                <p class="vacio" id="vacio" hidden>No hay películas. Agrega una con el formulario.</p>
             </article>
         </section>
 
         <!-- Actividad -->
         <aside class="panel consola">
             <div class="panel-titulo">
-                <h2>Peticiones recibidas</h2>
+                <h2>Peticiones HTTP</h2>
                 <button type="button" class="boton-chico" id="botonLimpiar">Limpiar</button>
             </div>
             <ol class="registro" id="registro"></ol>

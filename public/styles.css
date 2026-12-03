@@ -95,6 +95,7 @@ code { font-family: var(--mono); font-size: .82rem; }
 .guia[open] summary { margin-bottom: 12px; }
 .tabla-rutas { width: 100%; border-collapse: collapse; font-size: .85rem; }
 .tabla-rutas td { padding: 6px 8px; border-bottom: 1px solid var(--borde); }
+.tabla-rutas code { word-break: break-all; }
 .tabla-rutas td:last-child { color: var(--texto-suave); }
 .json-ejemplo {
     margin: 0;
@@ -150,6 +151,43 @@ code { font-family: var(--mono); font-size: .82rem; }
     cursor: pointer;
 }
 .boton-chico:hover { background: var(--panel-2); }
+
+/* ---------- Formulario ---------- */
+.formulario { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.campo { display: grid; gap: 4px; font-size: .85rem; color: var(--texto-suave); }
+.campo-ancho { grid-column: 1 / -1; }
+.campo input {
+    width: 100%;
+    font: inherit;
+    font-size: .95rem;
+    color: var(--texto);
+    background: var(--panel-2);
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+    padding: 9px 11px;
+}
+.campo input:focus { outline: 2px solid var(--acento); outline-offset: 1px; }
+.acciones { display: flex; gap: 10px; flex-wrap: wrap; }
+
+.boton {
+    font: inherit;
+    font-size: .85rem;
+    font-weight: 600;
+    padding: 9px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--borde);
+    background: transparent;
+    color: var(--texto);
+    cursor: pointer;
+}
+.boton:hover { filter: brightness(1.15); }
+.boton:disabled { opacity: .55; cursor: wait; }
+.boton-principal { background: #2563eb; border-color: #2563eb; color: #fff; }
+.boton-put { border-color: var(--put); color: var(--put); }
+.boton-delete { border-color: var(--delete); color: #f87171; }
+
+.card-buttons { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 12px 12px; margin-top: auto; }
+.card-buttons .boton { flex: 1; padding: 6px 8px; font-size: .78rem; }
 
 /* ---------- Catálogo ---------- */
 .catalogo {
@@ -245,7 +283,7 @@ code { font-family: var(--mono); font-size: .82rem; }
     gap: 10px;
 }
 .registro:empty::after {
-    content: 'Esperando peticiones… envía una desde Postman.';
+    content: 'Aún no hay peticiones.';
     color: var(--texto-suave);
     font-size: .85rem;
 }
@@ -297,6 +335,7 @@ code { font-family: var(--mono); font-size: .82rem; }
 @media (max-width: 560px) {
     .encabezado, .contenedor { padding-left: 16px; padding-right: 16px; }
     .catalogo { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+    .formulario { grid-template-columns: 1fr; }
     .tabla-rutas td:last-child { display: none; }
     .tabla-rutas code { word-break: break-all; }
 }
